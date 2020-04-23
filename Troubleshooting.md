@@ -6,9 +6,9 @@ Create the service account in Webex Meetings site admin portal (CompanyXYZ.webex
  
 Based on which Webex you have, the account creation might be different.  
  
-If you have to go to admin.webex.com (Control Hub) to login and manage your webex account you may run into some issues.  This is our Webex Teams and Webex Meetings portal and it's completely automated from Active directory connector and adding a local user is disabled as soon as AD connector is set up.  
+If you have to go to admin.webex.com (Control Hub) to login and manage your webex account, you may run into some issues.  Generally, Webex Teams and Webex Meetings portal are completely automated from Active directory connector and adding a **local user** is **DISABLED** as soon as AD connector is set up.  
 
-If you do not have any automation enabled you should be able to create a user, you will have to assign a licence to the user and then give the user partial **Site Admin** read-only rights.   
+If you do not have any automation enabled, you should be able to create a user, you will have to assign a license to the user and then give the user partial **Site Admin** read-only rights.   
   
 If you are managing the site from **Control Hub**, please take a look at this link it should help. 
 
