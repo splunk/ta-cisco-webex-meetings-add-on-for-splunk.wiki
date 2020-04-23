@@ -2,7 +2,7 @@ Welcome to the ta-webex-meetings-add-on-for-splunk wiki!
 
 ## Create a Service Account
 
-Create the service account in Webex Meetings site admin portal (CompanyXYZ.webex.com).  I have attached Screenshots below.  Once the API user was created it was linked to the Control Hub because we have linked sites.
+Create the service account in Webex Meetings site admin portal (CompanyXYZ.webex.com).  Attached is the sample Screenshots.  Once the API user was created it was linked to the Control Hub because we have linked sites.
  
 Based on which Webex you have, the account creation might be different.  
  
