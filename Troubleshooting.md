@@ -1,5 +1,66 @@
 Welcome to the ta-webex-meetings-add-on-for-splunk wiki!
 
+## Test Connectivity to the WebEx API
+
+Use below shell script (`check_webex_api.sh`) to test connectivity with WebEx API.
+
+- Save the content in **check_webex_api.sh** and run `chmod +x check_webex_api.sh`
+- Usage Syntax: `./check_webex_api.sh sitename email_or_user password`
+
+```bash
+#!/bin/bash
+# Usage: ./check_webex_api.sh sitename email_or_user password
+
+if [ $# -eq 0 ]; then
+    echo "No arguments provided"
+    echo
+    echo
+    echo "Usage: ./check_webex_api.sh sitename email_or_user password"
+    echo
+    echo "Note: Ensure that the special characters in password are escaped."
+    exit 1
+fi
+
+WEBEX_SITENAME=$1
+WEBEX_USER_OR_EMAIL=$2
+WEBEX_PASSWORD=$3
+
+curl -v --location --request POST "https://$WEBEX_SITENAME.webex.com/WBXService/XMLService" \
+--header 'Content-Type: application/xml' \
+--data "<?xml version='1.0' encoding='UTF-8'?>
+<serv:message xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <header>
+        <securityContext>
+            <webExID>$WEBEX_USER_OR_EMAIL</webExID>
+            <password>$WEBEX_PASSWORD</password>
+            <siteName>$WEBEX_SITENAME</siteName>
+        </securityContext>
+    </header>
+    <body>
+        <bodyContent xsi:type=
+            'java:com.webex.service.binding.history.LstmeetingusageHistory'>
+            <listControl>
+                <serv:startFrom>1</serv:startFrom>
+                <serv:maximumNum>10</serv:maximumNum>
+                <serv:listMethod>AND</serv:listMethod>
+            </listControl>
+            <order>
+                <orderBy>STARTTIME</orderBy>
+                <orderAD>DESC</orderAD>
+            </order>
+        </bodyContent>
+    </body>
+</serv:message>"
+```
+
+*Note:*
+- `<site>` is your WebEx sitename. (i.e. site would be splunk for splunk.webex.com)
+- `<user>` is your WebEx localuser or email.
+- `<pass>` with your WebEx user's password. (**Note**: ensure you escape any special character in the password in bash)
+
+
+
+
 ## Create a Service Account
 
 Create the service account in Webex Meetings site admin portal (CompanyXYZ.webex.com).  Attached is the sample Screenshots.  Once the API user was created it was linked to the Control Hub because we have linked sites.
