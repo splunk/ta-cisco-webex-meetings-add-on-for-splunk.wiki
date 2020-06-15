@@ -58,6 +58,18 @@ curl -v --location --request POST "https://$WEBEX_SITENAME.webex.com/WBXService/
 - `<user>` is your WebEx localuser or email.
 - `<pass>` with your WebEx user's password. (**Note**: ensure you escape any special character in the password in bash)
 
+## Postman Collection for WebEx XML API used in TA
+
+- Link to Postman collection JSON (Gist)
+
+
+## Check Splunk Logs
+
+- SPL description: `index=_internal ....`
+- SPL description: `index=_internal ....`
+- SPL description: `index=_internal ....`
+- SPL description: `index=_internal ....`
+
 
 
 
