@@ -61,6 +61,7 @@ curl -v --location --request POST "https://$WEBEX_SITENAME.webex.com/WBXService/
 ## Postman Collection for WebEx XML API used in TA
 
 - Link to Postman collection JSON (Gist)
+https://www.getpostman.com/collections/77b7966231dab954d842
 
 
 ## Check Splunk Logs
