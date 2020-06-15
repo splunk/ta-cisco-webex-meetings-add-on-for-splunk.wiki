@@ -66,11 +66,16 @@ https://www.getpostman.com/collections/77b7966231dab954d842
 
 ## Check Splunk Logs
 
-- SPL description: `index=_internal ....`
-- SPL description: `index=_internal ....`
-- SPL description: `index=_internal ....`
-- SPL description: `index=_internal ....`
+- SPL description: `index=_internal sourcetype="taciscowebexmeetingsaddonforsplunk:log"`
+- SPL description: `index=_internal *error*`
 
+*Note:*
+- `Log level`: Make sure the log level is set to `DEBUG`. Configuration steps:
+1. Access the TA from the list of applications.
+2. Click on `Configuration` button on the top left corner.
+3. Click on `Logging` button.
+4. Select `DEBUG`.
+- `Time picker`: Set the Time picker to `Last 15 minutes`.
 
 
 
