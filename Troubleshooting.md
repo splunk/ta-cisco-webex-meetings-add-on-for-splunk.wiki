@@ -2,7 +2,7 @@ Welcome to the ta-webex-meetings-add-on-for-splunk wiki!
 
 ## Test Connectivity to the WebEx API
 
-Use below shell script (`check_webex_api.sh`) to test connectivity with WebEx API.
+Use below shell script ([`check_webex_api.sh`](https://gist.github.com/mayurah/fc6cd522e824cd04070c4ad1c1d9ff18)) to test connectivity with WebEx API.
 
 - Save the content in **check_webex_api.sh** and run `chmod +x check_webex_api.sh`
 - Usage Syntax: `./check_webex_api.sh sitename email_or_user password`
