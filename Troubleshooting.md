@@ -53,7 +53,7 @@ curl -v --location --request POST "https://$WEBEX_SITENAME.webex.com/WBXService/
 </serv:message>"
 ```
 
-*Note:*
+**Note:**
 - `<site>` is your WebEx sitename. (i.e. site would be splunk for splunk.webex.com)
 - `<user>` is your WebEx localuser or email.
 - `<pass>` with your WebEx user's password. (**Note**: ensure you escape any special character in the password in bash)
@@ -62,6 +62,22 @@ curl -v --location --request POST "https://$WEBEX_SITENAME.webex.com/WBXService/
 
 - Link to Postman collection JSON (Gist)
 https://www.getpostman.com/collections/77b7966231dab954d842
+- Steps to import Postman collection:
+1. Access the `Postman` application.
+2. Click on `import` button on the top left corner.
+3. Click on `Link` button in the pop up window. 
+4. Copy & Paste the above link into the text box.
+5. Click on `Continue`.
+6. Click on `Import`.
+7. Select the request that you want to send, and replace the placeholders with the true values. 
+
+**Note:**<br>
+Go to the request `body` part to replace the placeholders.
+- `<webExID>` is your WebEx localuser or email.
+- `<password>` is your WebEx user's password. 
+- `<siteName>` is your WebEx sitename. (i.e. site would be splunk for splunk.webex.com) 
+- `{{Site}}` (**in URL part**) is your WebEx sitename. (i.e. site would be splunk for splunk.webex.com) 
+
 
 
 ## Check Splunk Logs
@@ -69,7 +85,7 @@ https://www.getpostman.com/collections/77b7966231dab954d842
 - SPL description: `index=_internal sourcetype="taciscowebexmeetingsaddonforsplunk:log"`
 - SPL description: `index=_internal *error*`
 
-*Note:*
+**Note:**
 - `Log level`: Make sure the log level is set to `DEBUG`. Configuration steps:
 1. Access the TA from the list of applications.
 2. Click on `Configuration` button on the top left corner.
